@@ -1,0 +1,4 @@
+# Firefox needs Unix line endings in autoconfig.js, so a checkout on Windows must not convert them.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
