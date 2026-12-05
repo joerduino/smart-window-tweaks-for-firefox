@@ -11,6 +11,10 @@ if [ ! -d "$RES" ]; then
   echo "Firefox not found at $APP." >&2
   exit 1
 fi
+if [ ! -w "$RES" ]; then
+  echo "No permission to write to $RES. Run it again with sudo: sudo sh uninstall.sh" >&2
+  exit 1
+fi
 if [ -f "$PREF" ] && grep -q "smartwindow-tweaks.cfg" "$PREF"; then
   rm "$PREF"
 fi

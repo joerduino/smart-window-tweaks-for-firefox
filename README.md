@@ -17,7 +17,7 @@ Widgets, shortcuts, wallpapers and a few fixes for Firefox's **Smart Window** ne
 
 ![The same page with the light desert wallpaper](docs/smart-window-light.png)
 
-Right after installing, before you add any shortcuts: Firefox's own tiles are gone, and **Add shortcuts** shows when you point under the widgets. The clock and weather start with the city of your time zone.
+Right after installing, before you add any shortcuts: Firefox's own tiles are gone, and **Add shortcuts** shows when you point under the widgets. The clock and the weather start with where you are (or the city of your time zone).
 
 ![A fresh install: one clock, the weather, an empty checklist and the Add shortcuts button](docs/smart-window-first-run.png)
 
@@ -41,7 +41,7 @@ For a Firefox that isn't in `/Applications` (Nightly, Developer Edition), pass i
 
 **Windows.** Double-click **`install-windows.cmd`**. It finds Firefox, asks for administrator permission (Firefox lives in Program Files) and copies two files. If Windows warns that the file comes from the internet, confirm that you want to run it. Then close every Firefox window and open it again. For a Firefox in another folder: `install-windows.cmd -FirefoxDir "D:\Apps\Mozilla Firefox"`.
 
-To check that it worked, open `about:config` and search for `smartwindow.tweaks`. The settings listed below should appear.
+To check that it worked, open `about:config` and search for `smartwindow.tweaks`. The settings listed below should appear, plus two that hold the checklist itself (`widgets.notes`, `widgets.notes.completedOpen`).
 
 **Firefox updates:** Firefox's own updates keep the script. Run the installer again only if you reinstall Firefox from a fresh download, or after editing the script.
 
@@ -57,9 +57,9 @@ Everything is in `about:config`, under `smartwindow.tweaks.*`. Changes apply rig
 | `widgets.clocks.hour12` | `false` | 12-hour clocks. |
 | `widgets.weather.place` | empty | Weather city (set from the page). Empty = where you are. |
 | `widgets.weather.units` | `c` | `c` or `f`. |
-| `wallpaper` | `firefox-desert-dark` | Image used in dark mode: the name of one of Firefox's own wallpapers, a path (`~/Pictures/sky.jpg`, `C:\Users\you\Pictures\sky.jpg`), a `file://` or an `https://` URL. Empty = Firefox's own look. |
-| `wallpaper.position` / `.dim` / `.theme` | `center left` / `0.3` / `dark` | CSS position of the image, how much to darken it (0 to 1) so text stays readable, and whether the text on it is `dark` or `light`. |
-| `wallpaper.light` (+ `.position`, `.dim`, `.theme`) | `firefox-desert-light` | The same for light mode. Empty = use the dark-mode set all the time. |
+| `wallpaper` | `firefox-desert-dark` | Image used in dark mode: the name of one of Firefox's own wallpapers, a path (`~/Pictures/sky.jpg`, `C:\Users\you\Pictures\sky.jpg`), a `file://` URL, or an `https://` image (downloaded once and kept in your profile). Empty = Firefox's own look. |
+| `wallpaper.position` / `.dim` / `.theme` | `center left` / `0.3` / `dark` | CSS position of the image, how much to darken it (0 to 1) so text stays readable, and the color scheme over it: `dark` (light text, for dark images) or `light` (dark text). |
+| `wallpaper.light` (+ `.position`, `.dim`, `.theme`) | `firefox-desert-light` (+ `center left`, `0`, `light`) | The same for light mode. Empty = use the dark-mode set all the time. |
 | `firefoxHeading` | `true` | Firefox's logo instead of the Smart Window heading. |
 | `focusAddressBar` | `true` | Cursor in the address bar on a new tab. Read when a tab opens. |
 | `unloadTabsAfterMinutes` | `10` | Minutes before an idle tab is unloaded. `0` = never. |
@@ -67,16 +67,16 @@ Everything is in `about:config`, under `smartwindow.tweaks.*`. Changes apply rig
 
 One Firefox setting also gets a new default: **`browser.newtabpage.activity-stream.feeds.topsites`** is `false`, which hides Firefox's own row of big site tiles (Wikipedia, YouTube…) above the widgets. Set it to `true` to see them again. It's only a default, so your choice wins, and it goes back to Firefox's default when you uninstall.
 
-The still placeholder and the chat position have no setting: remove the script to undo them.
+The still placeholder, the chat position and the chat's styling (readable code blocks, quotes and links, no blur strip under its buttons) have no setting: remove the script to undo them.
 
 ## What goes online
 
-These requests go out from your browser, only while a Smart Window tab is open:
+These requests go out from your browser:
 
-- **Mozilla's wallpaper server**, for Firefox's own wallpapers. They aren't included in this repository: each one is downloaded once, checked against the fingerprint in Mozilla's wallpaper list, and kept in a `smartwindow-tweaks` folder in your Firefox profile. Until then, the page shows Firefox's normal look.
-- **Mozilla's weather service** (AccuWeather), the same one Firefox's classic new tab uses. Every 30 minutes.
-- **[Open-Meteo](https://open-meteo.com)** for city search, and for the weather when Mozilla's service has nothing for your city.
-- **[OpenStreetMap Nominatim](https://nominatim.openstreetmap.org)**, once per city you choose, to get its region code.
+- **Mozilla's wallpaper server**, for Firefox's own wallpapers (and the server of any `https://` wallpaper you set). They aren't included in this repository: each one is downloaded once, at startup or when first needed, Firefox's own are checked against the fingerprint in Mozilla's wallpaper list, and all are kept in a `smartwindow-tweaks` folder in your Firefox profile. Until then, the page shows Firefox's normal look.
+- **Mozilla's weather service** (AccuWeather), the same one Firefox's classic new tab uses. Every 30 minutes while a Smart Window tab is open.
+- **[Open-Meteo](https://open-meteo.com)** for city search, for the weather when Mozilla's service has nothing for your city, and, when Mozilla can't tell where you are, once per session to find your time zone's city.
+- **[OpenStreetMap Nominatim](https://nominatim.openstreetmap.org)**, once per city (the one you choose, or your time zone's city once per session), to get its region code.
 
 "Where you are" comes from Mozilla's location service where Firefox has it on. Elsewhere it uses the city of your system's time zone, and you can pick another city from the weather panel. Nothing else leaves your computer: your checklist, shortcuts and settings live in your Firefox profile.
 
