@@ -23,20 +23,23 @@ Right after installing, before you add any shortcuts: Firefox's own tiles are go
 
 ## Requirements
 
-- Firefox with Smart Window turned on. Tested with **Firefox 161 on macOS**.
-- The installer is for macOS. On Windows and Linux, see [Manual install](#manual-install) (untested).
+- Firefox with Smart Window turned on, on **macOS** or **Windows**. Tested with Firefox 161 on macOS; the Windows installer hasn't been tested yet, so please [open an issue](../../issues) if something doesn't work.
+- Not for the Microsoft Store version of Firefox, which can't be changed. Get Firefox from [firefox.com](https://www.firefox.com).
+- On Linux, see [Manual install](#manual-install) (untested).
 
 ## Install
 
-1. Download this repository (**Code → Download ZIP**) and unzip it.
-2. In Terminal, run the installer from that folder:
+Download this repository (**Code → Download ZIP**) and unzip it. Then:
 
-   ```bash
-   sh install.sh
-   ```
+**macOS.** In Terminal, run the installer from that folder:
 
-   For a Firefox that isn't in `/Applications` (Nightly, Developer Edition), pass its path: `sh install.sh "/Applications/Firefox Nightly.app"`. If it says it has no permission, run `sudo sh install.sh`.
-3. Quit Firefox completely (Cmd+Q) and open it again.
+```bash
+sh install.sh
+```
+
+For a Firefox that isn't in `/Applications` (Nightly, Developer Edition), pass its path: `sh install.sh "/Applications/Firefox Nightly.app"`. If it says it has no permission, run `sudo sh install.sh`. Then quit Firefox completely (Cmd+Q) and open it again.
+
+**Windows.** Double-click **`install-windows.cmd`**. It finds Firefox, asks for administrator permission (Firefox lives in Program Files) and copies two files. If Windows warns that the file comes from the internet, confirm that you want to run it. Then close every Firefox window and open it again. For a Firefox in another folder: `install-windows.cmd -FirefoxDir "D:\Apps\Mozilla Firefox"`.
 
 To check that it worked, open `about:config` and search for `smartwindow.tweaks`. The settings listed below should appear.
 
@@ -54,7 +57,7 @@ Everything is in `about:config`, under `smartwindow.tweaks.*`. Changes apply rig
 | `widgets.clocks.hour12` | `false` | 12-hour clocks. |
 | `widgets.weather.place` | empty | Weather city (set from the page). Empty = where you are. |
 | `widgets.weather.units` | `c` | `c` or `f`. |
-| `wallpaper` | `firefox-desert-dark` | Image used in dark mode: the name of one of Firefox's own wallpapers, a path (`~/Pictures/sky.jpg`), a `file://` or an `https://` URL. Empty = Firefox's own look. |
+| `wallpaper` | `firefox-desert-dark` | Image used in dark mode: the name of one of Firefox's own wallpapers, a path (`~/Pictures/sky.jpg`, `C:\Users\you\Pictures\sky.jpg`), a `file://` or an `https://` URL. Empty = Firefox's own look. |
 | `wallpaper.position` / `.dim` / `.theme` | `center left` / `0.3` / `dark` | CSS position of the image, how much to darken it (0 to 1) so text stays readable, and whether the text on it is `dark` or `light`. |
 | `wallpaper.light` (+ `.position`, `.dim`, `.theme`) | `firefox-desert-light` | The same for light mode. Empty = use the dark-mode set all the time. |
 | `firefoxHeading` | `true` | Firefox's logo instead of the Smart Window heading. |
@@ -79,15 +82,11 @@ These requests go out from your browser, only while a Smart Window tab is open:
 
 ## Uninstall
 
-```bash
-sh uninstall.sh
-```
-
-Then restart Firefox. Firefox's row of site tiles comes back. Your `smartwindow.tweaks.*` settings stay in `about:config` but do nothing; reset them there if you like. The downloaded wallpapers stay in the `smartwindow-tweaks` folder of your profile (`about:profiles` → Open Folder); delete it if you like.
+On macOS run `sh uninstall.sh`; on Windows double-click **`uninstall-windows.cmd`**. Then restart Firefox. Firefox's row of site tiles comes back. Your `smartwindow.tweaks.*` settings stay in `about:config` but do nothing; reset them there if you like. The downloaded wallpapers stay in the `smartwindow-tweaks` folder of your profile (`about:profiles` → Open Folder); delete it if you like.
 
 ## How it works, and the risks
 
-It uses **AutoConfig**, a Firefox feature for administrators: at startup, Firefox runs a script from its own install folder with full browser privileges. The installer adds two files to `Firefox.app/Contents/Resources`: `defaults/pref/autoconfig.js` (tells Firefox to load the script) and `smartwindow-tweaks.cfg` (the script).
+It uses **AutoConfig**, a Firefox feature for administrators: at startup, Firefox runs a script from its own install folder with full browser privileges. The installer adds two files to Firefox's own folder (`Firefox.app/Contents/Resources` on macOS, `C:\Program Files\Mozilla Firefox` on Windows): `defaults/pref/autoconfig.js` (tells Firefox to load the script) and `smartwindow-tweaks.cfg` (the script).
 
 - **Read the script before you run it.** Anything installed this way can do anything Firefox can. It's one commented file: [`smartwindow-tweaks.cfg`](smartwindow-tweaks.cfg).
 - **Smart Window is new and changes often.** The script hooks into its internals. When a Firefox release changes one of them, that part stops working and the rest keeps going. Check this repository for updates.
@@ -99,7 +98,7 @@ Firefox loads only one AutoConfig script. If you already have one, the installer
 
 ### Manual install
 
-Copy the files into Firefox's install folder: `autoconfig.js` to `defaults/pref/autoconfig.js` and `smartwindow-tweaks.cfg` next to the Firefox program. On Windows that folder is usually `C:\Program Files\Mozilla Firefox\`. On Linux it depends on how Firefox was installed (often `/usr/lib/firefox/`); Snap and Flatpak builds can't be changed this way. Untested on both.
+Copy the files into Firefox's install folder: `autoconfig.js` to `defaults/pref/autoconfig.js` and `smartwindow-tweaks.cfg` next to the Firefox program. `autoconfig.js` must keep Unix line endings. On Linux the folder depends on how Firefox was installed (often `/usr/lib/firefox/`); Snap and Flatpak builds can't be changed this way. Untested.
 
 ## Credits and license
 
