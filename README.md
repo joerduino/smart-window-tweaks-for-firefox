@@ -1,5 +1,7 @@
 # Smart Window Tweaks for Firefox
 
+[![Checks](https://github.com/joerduino/smart-window-tweaks-for-firefox/actions/workflows/checks.yml/badge.svg)](https://github.com/joerduino/smart-window-tweaks-for-firefox/actions/workflows/checks.yml)
+
 Widgets, shortcuts, wallpapers and a few fixes for Firefox's **Smart Window** new tab, in one script.
 
 ![Smart Window with widgets, shortcuts and the dark desert wallpaper](docs/smart-window-dark.png)
@@ -23,7 +25,7 @@ Right after installing, before you add any shortcuts: Firefox's own tiles are go
 
 ## Requirements
 
-- Firefox with Smart Window turned on, on **macOS** or **Windows**. Tested with Firefox 161 on macOS; the Windows installer hasn't been tested yet, so please [open an issue](../../issues) if something doesn't work.
+- Firefox with Smart Window turned on, on **macOS** or **Windows**. Tested with Firefox 161. On every change, and every week, GitHub installs it on a Windows and a macOS machine, starts Firefox and checks that the script loads (the **Checks** badge above). If something doesn't work for you, please [open an issue](../../issues).
 - Not for the Microsoft Store version of Firefox, which can't be changed. Get Firefox from [firefox.com](https://www.firefox.com).
 - On Linux, see [Manual install](#manual-install) (untested).
 
@@ -88,6 +90,7 @@ On macOS run `sh uninstall.sh`; on Windows double-click **`uninstall-windows.cmd
 
 It uses **AutoConfig**, a Firefox feature for administrators: at startup, Firefox runs a script from its own install folder with full browser privileges. The installer adds two files to Firefox's own folder (`Firefox.app/Contents/Resources` on macOS, `C:\Program Files\Mozilla Firefox` on Windows): `defaults/pref/autoconfig.js` (tells Firefox to load the script) and `smartwindow-tweaks.cfg` (the script).
 
+- **Checked automatically.** Besides installing it on Windows and macOS, [the checks](.github/workflows/checks.yml) confirm the script contacts no server outside the list in [What goes online](#what-goes-online).
 - **Read the script before you run it.** Anything installed this way can do anything Firefox can. It's one commented file: [`smartwindow-tweaks.cfg`](smartwindow-tweaks.cfg).
 - **Smart Window is new and changes often.** The script hooks into its internals. When a Firefox release changes one of them, that part stops working and the rest keeps going. Check this repository for updates.
 - **Not affiliated with Mozilla.**
