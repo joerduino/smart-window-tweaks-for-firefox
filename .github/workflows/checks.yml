@@ -100,8 +100,7 @@ jobs:
 
   macos:
     name: Install on macOS
-    # Intel Mac (2026-12-07): Apple Silicon runners kept getting cancelled for lack of capacity.
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
 
